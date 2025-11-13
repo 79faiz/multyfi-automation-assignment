@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "Multyfi API Tests",
+    "_postman_id": "multyfi-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET historical - positive",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://multyfi.com/api/multibaggers/historical",
+          "protocol": "https",
+          "host": [
+            "multyfi",
+            "com"
+          ],
+          "path": [
+            "api",
+            "multibaggers",
+            "historical"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('response is json and has data array', function () {",
+              "    var body = pm.response.json();",
+              "    pm.expect(body).to.be.an('object');",
+              "    pm.expect(body.data).to.be.an('array');",
+              "    pm.expect(body.data.length).to.be.above(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET historical - negative wrong header",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/plain"
+          }
+        ],
+        "url": {
+          "raw": "https://multyfi.com/api/multibaggers/historical",
+          "protocol": "https",
+          "host": [
+            "multyfi",
+            "com"
+          ],
+          "path": [
+            "api",
+            "multibaggers",
+            "historical"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is not 200 for wrong header', function () {",
+              "    pm.expect(pm.response.code).to.not.equal(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}
